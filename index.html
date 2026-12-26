@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AureStudios — Official Roblox Clothing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#071226',
+            nightSoft: '#0D2140',
+            icy: '#EEF5FB',
+            navy: '#0E1B2E',
+            slateBlue: '#51627A',
+            accentBlue: '#2875EE',
+            skyPill: '#8FD3FF',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Figtree', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #EEF5FB;
+      color: #0E1B2E;
+      font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    }
+    .night-scene {
+      background:
+        radial-gradient(ellipse 65% 55% at 72% 18%, rgba(160, 215, 255, 0.28), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 15% 80%, rgba(40, 117, 238, 0.22), transparent 65%),
+        linear-gradient(180deg, #071226 0%, #0B1B36 100%);
+    }
+    .accent-bar {
+      width: 68px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8B5CF6 0%, #06B6D4 100%);
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .marquee-track.paused,
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -14px rgba(7, 18, 38, 0.16);
+    }
+    .modal-pop {
+      animation: modalPop 0.2s ease-out forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .wave-svg {
+      display: block;
+      width: 100%;
+      height: 56px;
+    }
+    @media (min-width: 768px) {
+      .wave-svg { height: 84px; }
+    }
+  </style>
+</head>
+<body id="top" class="selection:bg-accentBlue selection:text-white">
+
+  <!-- Sticky Glass Header -->
+  <header id="mainHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-accentBlue text-white font-display font-extrabold text-sm flex items-center justify-center shadow-md shadow-accentBlue/30">
+          A
+        </span>
+        <span id="brandText" class="font-display font-extrabold text-lg tracking-tight text-white transition-colors">
+          AureStudios
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold">
+        <a href="#top" class="nav-link text-white/90 hover:text-white transition-colors">Home</a>
+        <a href="#stats" class="nav-link text-white/75 hover:text-white transition-colors">Stats</a>
+        <a href="#about" class="nav-link text-white/75 hover:text-white transition-colors">About</a>
+        <a href="#collections" class="nav-link text-white/75 hover:text-white transition-colors">Collections</a>
+        <a href="#contact" class="nav-link text-white/75 hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold text-navy shadow-lg">
+      <a href="#top" class="block px-3 py-2 rounded-xl hover:bg-icy mobile-link">Home</a>
+      <a href="#stats" class="block px-3 py-2 rounded-xl hover:bg-icy mobile-link">Stats</a>
+      <a href="#about" class="block px-3 py-2 rounded-xl hover:bg-icy mobile-link">About</a>
+      <a href="#collections" class="block px-3 py-2 rounded-xl hover:bg-icy mobile-link">Collections</a>
+      <a href="#contact" class="block px-3 py-2 rounded-xl hover:bg-icy mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO (Dark Starry Canvas) -->
+  <section class="relative night-scene pt-28 sm:pt-36 overflow-hidden">
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold text-skyPill mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Independent Roblox Clothing Brand · by Milano (@miladex17)
+        </div>
+
+        <h1 class="font-display font-extrabold text-white text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.96] tracking-[-0.035em]">
+          Timeless fashion.<br />Distinctive designs.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-200/90 max-w-2xl leading-relaxed font-medium">
+          Official catalog of <span class="text-white font-bold">AureStudios</span> on Roblox — featuring 17 live Shirts &amp; Pants organized by theme, paired with their matching styles and direct Roblox catalog links.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3.5">
+          <a href="#collections" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[15px] bg-accentBlue hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-accentBlue/30 transition-all">
+            Explore Collections
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://www.roblox.com/id/communities/864068066/AureStudios#!/store" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[15px] bg-white hover:bg-slate-100 text-night text-sm font-bold transition-all">
+            Open Roblox Store
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-8 sm:gap-12 text-white">
+          <div>
+            <p class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">209 Members</p>
+            <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Joined the AureStudios community</p>
+          </div>
+          <div>
+            <p class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">17 Live Items</p>
+            <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">11 Shirts &amp; 6 Pants across 4 themes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Roblox Catalog Thumbnail Marquee -->
+    <div class="relative z-10 mt-6 pb-8">
+      <div class="overflow-hidden">
+        <div id="marqueeTrack" class="marquee-track gap-4 px-4"></div>
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-4 flex justify-end">
+        <button type="button" id="toggleMarqueeBtn" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold text-white border border-white/20 backdrop-blur-sm hover:bg-white/10 transition-colors" style="background: rgba(7, 18, 38, 0.5);">
+          <i data-lucide="pause" id="marqueeIcon" class="w-3.5 h-3.5"></i>
+          <span id="marqueeLabel">Pause previews</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Wave -->
+    <div class="relative z-10 -mb-px">
+      <svg class="wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#EEF5FB" d="M0,64L60,72C120,80,240,96,360,90.7C480,85,600,59,720,48C840,37,960,43,1080,58.7C1200,75,1320,101,1380,114.7L1440,128L1440,120L0,120Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section id="stats" class="py-16 sm:py-24 bg-icy">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold text-navy mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            LIVE ON ROBLOX
+            <span class="text-slateBlue font-medium">· AureStudios Store</span>
+          </div>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-navy">
+            Live across 17 items.
+          </h2>
+        </div>
+
+        <a href="https://www.roblox.com/id/communities/864068066/AureStudios#!/store" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-navy hover:bg-slate-50 shadow-sm transition-colors">
+          View on Roblox
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-accentBlue"></i>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-3xl p-6 sm:p-7 text-white shadow-lg" style="background: linear-gradient(145deg, #0D274D 0%, #164488 100%);">
+          <p class="text-xs font-bold uppercase tracking-wider text-skyPill">Members</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight mt-3">209</p>
+          <p class="text-xs text-slate-200/80 mt-2 font-medium">AureStudios Community</p>
+        </div>
+
+        <div class="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slateBlue">Themes</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">4</p>
+          <p class="text-xs text-slateBlue mt-2 font-medium">MC, Formal, Capybara &amp; Holiday</p>
+        </div>
+
+        <div class="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slateBlue">Shirts / Pants</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">11 / 6</p>
+          <p class="text-xs text-slateBlue mt-2 font-medium">Classic Clothing split</p>
+        </div>
+
+        <div class="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slateBlue">Price Range</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">7 R$</p>
+          <p class="text-xs text-slateBlue mt-2 font-medium">Up to 10,000 R$ exclusive</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-16 sm:py-24 bg-icy border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-12">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-navy">
+          About AureStudios.
+        </h2>
+        <div class="accent-bar mt-4"></div>
+        <p class="mt-5 text-slateBlue text-base sm:text-lg max-w-2xl font-medium leading-relaxed">
+          An independent Roblox clothing brand made by <strong>Milano (@miladex17)</strong>, focused on distinctive designs, timeless fashion, and creative expression.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-5">
+            <i data-lucide="shield" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-navy">Biker &amp; MC Exclusive</h3>
+          <p class="text-slateBlue text-sm sm:text-base mt-2 leading-relaxed">
+            Featuring the flagship <em>Angeli Oscuri MC Cut | Checkered Cuff</em> — heavyweight club-style outerwear designed for crisp detail on Roblox avatars.
+          </p>
+        </div>
+
+        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-accentBlue flex items-center justify-center mb-5">
+            <i data-lucide="briefcase" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-navy">Classic Menswear &amp; Suits</h3>
+          <p class="text-slateBlue text-sm sm:text-base mt-2 leading-relaxed">
+            Matched Shirt &amp; Pants ensembles including <em>Golden Hat</em> (Royal Suit + Prestige Pants), <em>Pinstripe Gentleman</em>, and the <em>Classic Staff Uniform</em>.
+          </p>
+        </div>
+
+        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+            <i data-lucide="heart" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-navy">Capybara Cozy Knit</h3>
+          <p class="text-slateBlue text-sm sm:text-base mt-2 leading-relaxed">
+            A playful coordinated knitwear duo pairing the <em>Capybara Knit Sweater</em> with matching <em>Capybara Knit Pants</em> in warm earth tones.
+          </p>
+        </div>
+
+        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+            <i data-lucide="snowflake" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-navy">Holiday &amp; Noel Capsule</h3>
+          <p class="text-slateBlue text-sm sm:text-base mt-2 leading-relaxed">
+            Nine seasonal pieces — from <em>Timeless Noel</em>, <em>Winter Ivory</em>, and <em>Frost Penguin</em> tops to <em>Noel Tartan</em> and <em>Snowfall Pants</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL COLLECTIONS (GROUPED BY THEME + REAL ROBLOX ITEMS) -->
+  <section id="collections" class="py-16 sm:py-24 bg-icy border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-navy">
+            All collections.
+          </h2>
+          <p class="text-slateBlue text-sm sm:text-base mt-2 font-medium">
+            Every live Shirt &amp; Pants piece from Roblox, styled and grouped by its collection theme.
+          </p>
+        </div>
+
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slateBlue absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Find an item or theme..."
+            class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-slate-200 text-sm font-medium text-navy placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-accentBlue/40 focus:border-accentBlue transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Theme & Type Filters -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+        <div id="filterBar" class="flex flex-wrap gap-2"></div>
+        <div class="inline-flex rounded-full bg-white border border-slate-200 p-1 shadow-sm self-start sm:self-auto">
+          <button type="button" id="viewGroupedBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition-colors">
+            By Theme
+          </button>
+          <button type="button" id="viewAllBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-slateBlue hover:text-navy transition-colors">
+            Flat Grid
+          </button>
+        </div>
+      </div>
+
+      <!-- Collections Container -->
+      <div id="collectionsContainer" class="space-y-12"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-dashed border-slate-300 mt-4">
+        <i data-lucide="folder-search" class="w-9 h-9 text-slate-400 mx-auto mb-3"></i>
+        <p class="font-display font-bold text-lg text-navy">No matching items found</p>
+        <p class="text-sm text-slateBlue mt-1">Try a different keyword or clear the active filter.</p>
+        <button type="button" id="resetFilterBtn" class="mt-4 px-5 py-2.5 rounded-full bg-accentBlue text-white text-xs font-bold hover:bg-blue-600 transition-colors">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION (Dark Starry Canvas + Top Wave) -->
+  <section id="contact" class="relative night-scene text-white overflow-hidden">
+    <div class="relative z-10 -mt-px">
+      <svg class="wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#EEF5FB" d="M0,32L80,48C160,64,320,96,480,96C640,96,800,64,960,48C1120,32,1280,32,1360,32L1440,32L1440,0L0,0Z"></path>
+      </svg>
+    </div>
+
+    <canvas id="contactCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 sm:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-skyPill">
+            Official Community Links
+          </p>
+          <h2 class="font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[1.02]">
+            Talk to me.
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed max-w-md font-medium">
+            Join the AureStudios community on Roblox, check out Milano's creator profile (@miladex17), or draft a custom clothing brief ready to send on Discord.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://www.roblox.com/communities/864068066/AureStudios#!/about" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-skyPill hover:bg-sky-200 text-night text-sm font-bold transition-colors">
+              Join AureStudios
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.roblox.com/id/users/6739961/profile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition-colors">
+              Roblox (@miladex17)
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <button type="button" id="openBriefBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition-colors">
+              Discord Brief
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-400 font-medium pt-2">
+            © 2026 AureStudios · All original designs reserved
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <h3 class="font-display font-extrabold text-3xl sm:text-[2.25rem] tracking-tight text-white mb-6">
+            Community roles.
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+              <span class="font-display font-extrabold text-base text-white tracking-tight">ATELIER</span>
+              <span class="text-[10px] text-amber-300 font-semibold mt-1">Creative Lead</span>
+            </div>
+            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+              <span class="font-display font-extrabold text-base text-white tracking-tight">CURATORS</span>
+              <span class="text-[10px] text-skyPill font-semibold mt-1">Community</span>
+            </div>
+            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+              <span class="font-display font-extrabold text-base text-white tracking-tight">ICONS</span>
+              <span class="text-[10px] text-fuchsia-300 font-semibold mt-1">Supporters</span>
+            </div>
+            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+              <span class="font-display font-extrabold text-base text-white tracking-tight">COLLECTORS</span>
+              <span class="text-[10px] text-emerald-300 font-semibold mt-1">Buyers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="bg-icy border-t border-slate-200/70 py-7">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm font-bold text-slateBlue">
+      <span>AureStudios · Made by Milano (@miladex17)</span>
+      <a href="#top" class="inline-flex items-center gap-1.5 hover:text-navy transition-colors">
+        Back to top
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Item Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-night/70 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1"></span>
+          <h3 id="modalTitle" class="font-display font-extrabold text-xl text-navy leading-snug"></h3>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close detail" class="p-2 rounded-full bg-icy hover:bg-slate-200 text-navy transition-colors shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div id="modalThumbWrap" class="rounded-2xl border flex items-center justify-center p-6">
+          <img id="modalImage" src="" alt="" class="w-44 h-44 object-contain" />
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between bg-icy rounded-2xl px-4 py-3 text-sm font-bold">
+            <span class="text-slateBlue">Style / Fit</span>
+            <span id="modalStyle" class="text-navy text-right"></span>
+          </div>
+          <div class="flex items-center justify-between bg-icy rounded-2xl px-4 py-3 text-sm font-bold">
+            <span class="text-slateBlue">Roblox Price</span>
+            <span id="modalPrice" class="text-navy font-display text-lg"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a id="modalBuyLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accentBlue hover:bg-blue-600 text-white text-sm font-bold transition-colors">
+            Open on Roblox
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+          <button type="button" id="copyItemUrlBtn" class="px-4 py-3 rounded-full bg-icy hover:bg-slate-200 text-navy text-sm font-bold transition-colors inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            Copy Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Commission Brief Modal -->
+  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-night/70 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-navy">Create Commission Brief</h3>
+          <p class="text-xs text-slateBlue font-medium">Ready to copy &amp; send via Discord</p>
+        </div>
+        <button type="button" id="closeBriefBtn" aria-label="Close form" class="p-2 rounded-full bg-icy hover:bg-slate-200 text-navy">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="briefForm" class="p-6 space-y-4">
+        <div>
+          <label for="clientName" class="block text-xs font-bold text-navy mb-1">Discord / Roblox Username</label>
+          <input id="clientName" type="text" required placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-icy border border-slate-200 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-accentBlue/40" />
+        </div>
+        <div>
+          <label for="projectType" class="block text-xs font-bold text-navy mb-1">Theme / Category</label>
+          <select id="projectType" class="w-full px-3.5 py-2.5 rounded-xl bg-icy border border-slate-200 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-accentBlue/40">
+            <option>Classic Shirt &amp; Pants Set</option>
+            <option>MC Vest / Custom Club Apparel</option>
+            <option>Formal Suit Ensemble</option>
+            <option>Cozy Knit / Capybara-Style Set</option>
+            <option>Holiday / Noel Capsule</option>
+          </select>
+        </div>
+        <div>
+          <label for="projectDetail" class="block text-xs font-bold text-navy mb-1">Design Details</label>
+          <textarea id="projectDetail" rows="3" required placeholder="Outfit concept, colors, pattern, footwear pairing, or references..." class="w-full px-3.5 py-2.5 rounded-xl bg-icy border border-slate-200 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-accentBlue/40 resize-y"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-accentBlue hover:bg-blue-600 text-white text-sm font-bold transition-colors">
+          Generate &amp; Copy Brief
+        </button>
+        <div id="briefResultBox" class="hidden pt-2">
+          <pre id="briefOutput" class="p-3.5 rounded-xl bg-icy border border-slate-200 text-xs text-navy whitespace-pre-wrap font-mono leading-relaxed"></pre>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="px-4 py-3 rounded-2xl bg-night text-white text-xs font-bold shadow-xl flex items-center gap-2 border border-white/15">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastText">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = {
+      'MC Exclusive': {
+        title: 'Biker & MC Exclusive',
+        subtitle: 'Flagship motorcycle club cut designed with sharp checkered cuff detailing.',
+        icon: 'shield',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        stageClass: 'bg-gradient-to-br from-slate-900 to-rose-950/90 border-rose-900/30',
+        dotClass: 'bg-rose-500',
+        pillClass: 'bg-rose-700 text-white',
+        ringClass: 'border-rose-200/80'
+      },
+      'Classic Formal': {
+        title: 'Classic Menswear & Formal',
+        subtitle: 'Paired suit tops, tailored pinstripe trousers, and classic staff attire.',
+        icon: 'briefcase',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        stageClass: 'bg-gradient-to-br from-slate-100 to-amber-50 border-amber-200/60',
+        dotClass: 'bg-amber-600',
+        pillClass: 'bg-slate-900 text-amber-200',
+        ringClass: 'border-amber-200/70'
+      },
+      'Capybara Knit': {
+        title: 'Capybara Cozy Knit',
+        subtitle: 'Matching warm-toned knit sweater and cozy pants duo.',
+        icon: 'heart',
+        badgeClass: 'bg-orange-100 text-orange-900',
+        stageClass: 'bg-gradient-to-br from-amber-50 to-orange-100/70 border-orange-200/60',
+        dotClass: 'bg-orange-500',
+        pillClass: 'bg-amber-900 text-amber-50',
+        ringClass: 'border-orange-200/70'
+      },
+      'Holiday & Noel': {
+        title: 'Holiday & Noel Capsule',
+        subtitle: 'Festive sweaters, winter ivory knits, tartan pants, and snowfall bottoms.',
+        icon: 'snowflake',
+        badgeClass: 'bg-emerald-100 text-emerald-900',
+        stageClass: 'bg-gradient-to-br from-emerald-50 to-sky-50 border-emerald-200/60',
+        dotClass: 'bg-emerald-600',
+        pillClass: 'bg-emerald-800 text-emerald-50',
+        ringClass: 'border-emerald-200/70'
+      }
+    };
+
+    const ROBLOX_ITEMS = [
+      {
+        id: '99366526334165',
+        name: 'Angeli Oscuri MC Cut | Checkered Cuff',
+        price: 10000,
+        priceLabel: '10,000 R$',
+        category: 'Shirt',
+        theme: 'MC Exclusive',
+        styleNote: 'Heavyweight MC Kutte / Vest',
+        pairHint: 'Standalone Flagship Piece',
+        url: 'https://www.roblox.com/id/catalog/99366526334165/Potongan-Angeli-Oscuri-MC-Manset-Kotak-kotak',
+        thumb: 'https://tr.rbxcdn.com/180DAY-7b1964542217bcdd0ac8f43d7c83a08b/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '120817724986510',
+        name: 'Golden Hat - Royal Suit',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Classic Formal',
+        styleNote: 'Tailored Formal Jacket',
+        pairHint: 'Pairs with Golden Hat Pants',
+        url: 'https://www.roblox.com/id/catalog/120817724986510/Topi-Emas-Setelan-Kerajaan',
+        thumb: 'https://tr.rbxcdn.com/180DAY-f166a80615fe7a0a78225bceaa7bc7c6/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '111866475499004',
+        name: 'Golden Hat - Prestige Pants',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Pants',
+        theme: 'Classic Formal',
+        styleNote: 'Tailored Dress Trousers',
+        pairHint: 'Pairs with Golden Hat Suit',
+        url: 'https://www.roblox.com/id/catalog/111866475499004/Topi-Emas-Celana-Prestise',
+        thumb: 'https://tr.rbxcdn.com/180DAY-a64c5e31ad0633fea68534d56e267af6/150/150/Pants/Webp/noFilter'
+      },
+      {
+        id: '130586958081919',
+        name: 'Pinstripe Gentleman (+)',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Classic Formal',
+        styleNote: 'Pinstripe Suit Top',
+        pairHint: 'Pairs with Pinstripe Pants',
+        url: 'https://www.roblox.com/id/catalog/130586958081919/Pria-Bergaris-garis',
+        thumb: 'https://tr.rbxcdn.com/180DAY-a26ca028dcb683c4d7622e5bd39f3634/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '124790031115708',
+        name: 'Pinstripe Gentleman (-)',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Pants',
+        theme: 'Classic Formal',
+        styleNote: 'Pinstripe Suit Trousers',
+        pairHint: 'Pairs with Pinstripe Top',
+        url: 'https://www.roblox.com/id/catalog/124790031115708/Pria-Bergaris-garis',
+        thumb: 'https://tr.rbxcdn.com/180DAY-99ae1adb9888a9c1cd8f5a88ab9837b7/150/150/Pants/Webp/noFilter'
+      },
+      {
+        id: '96325057335230',
+        name: 'Classic Staff Uniform',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Classic Formal',
+        styleNote: 'Clean Uniform Shirt',
+        pairHint: 'Classic Roleplay Fit',
+        url: 'https://www.roblox.com/id/catalog/96325057335230/Seragam-Staf-Klasik',
+        thumb: 'https://tr.rbxcdn.com/180DAY-37660e25146b0e8292e689b9f7cf7f5a/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '71274082832465',
+        name: 'Capybara Knit Sweater',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Capybara Knit',
+        styleNote: 'Cozy Graphic Knitwear',
+        pairHint: 'Pairs with Capybara Pants',
+        url: 'https://www.roblox.com/id/catalog/71274082832465/Sweater-Rajut-Capybara',
+        thumb: 'https://tr.rbxcdn.com/180DAY-cf8b73ed6dbc9c1553a521827d33cb16/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '139640090012329',
+        name: 'Capybara Knit Pants',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Pants',
+        theme: 'Capybara Knit',
+        styleNote: 'Matching Cozy Knit Bottoms',
+        pairHint: 'Pairs with Capybara Sweater',
+        url: 'https://www.roblox.com/id/catalog/139640090012329/Celana-Rajut-Capybara',
+        thumb: 'https://tr.rbxcdn.com/180DAY-1e316624dc8dcb95a54f3588126a6b3c/150/150/Pants/Webp/noFilter'
+      },
+      {
+        id: '131845563615438',
+        name: 'Winter Ivory',
+        price: 10,
+        priceLabel: '10 R$',
+        category: 'Shirt',
+        theme: 'Holiday & Noel',
+        styleNote: 'Ivory Winter Knit Top',
+        pairHint: 'Seasonal Edition',
+        url: 'https://www.roblox.com/id/catalog/131845563615438/Gading-Musim-Dingin',
+        thumb: 'https://tr.rbxcdn.com/180DAY-7e3acfc79651402f69cceebb0a198ca9/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '112253841204618',
+        name: 'Pink Noel',
+        price: 10,
+        priceLabel: '10 R$',
+        category: 'Shirt',
+        theme: 'Holiday & Noel',
+        styleNote: 'Soft Pink Holiday Knit',
+        pairHint: 'Seasonal Edition',
+        url: 'https://www.roblox.com/id/catalog/112253841204618/Noel-Merah-Jambu',
+        thumb: 'https://tr.rbxcdn.com/180DAY-83698962cc9b18baeef920cb7def0376/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '128247974119473',
+        name: 'Midnight Noel',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Holiday & Noel',
+        styleNote: 'Dark Festive Knit Top',
+        pairHint: 'Pairs with Midnight Sprinkles',
+        url: 'https://www.roblox.com/id/catalog/128247974119473/Noel-Tengah-Malam',
+        thumb: 'https://tr.rbxcdn.com/180DAY-8c0b57dbe61823667727e16b029493df/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '74861611507909',
+        name: 'Midnight Sprinkles',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Pants',
+        theme: 'Holiday & Noel',
+        styleNote: 'Dark Festive Bottoms',
+        pairHint: 'Pairs with Midnight Noel',
+        url: 'https://www.roblox.com/id/catalog/74861611507909/Taburan-Tengah-Malam',
+        thumb: 'https://tr.rbxcdn.com/180DAY-b88c4822f7d8993e06fff3a96b5bda6a/150/150/Pants/Webp/noFilter'
+      },
+      {
+        id: '79308815157850',
+        name: 'Timeless Noel',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Holiday & Noel',
+        styleNote: 'Classic Holiday Sweater',
+        pairHint: 'Pairs with Noel Tartan',
+        url: 'https://www.roblox.com/id/catalog/79308815157850/Noel-Abadi',
+        thumb: 'https://tr.rbxcdn.com/180DAY-ca5140c424cc64a0ff9c6551d5e17031/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '137778090019646',
+        name: 'Noel Tartan',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Pants',
+        theme: 'Holiday & Noel',
+        styleNote: 'Tartan Plaid Holiday Pants',
+        pairHint: 'Pairs with Timeless Noel',
+        url: 'https://www.roblox.com/id/catalog/137778090019646/Noel-Tartan',
+        thumb: 'https://tr.rbxcdn.com/180DAY-5353d5c62b70f5997ec91b8e0efff820/150/150/Pants/Webp/noFilter'
+      },
+      {
+        id: '136382608604419',
+        name: 'Party Knit Sweater',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Holiday & Noel',
+        styleNote: 'Festive Party Knitwear',
+        pairHint: 'Holiday Top',
+        url: 'https://www.roblox.com/id/catalog/136382608604419/Sweater-Rajut-Pesta',
+        thumb: 'https://tr.rbxcdn.com/180DAY-32cd1dd42de663f22de6dfd0698104b8/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '96951967971390',
+        name: 'Frost Penguin',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Shirt',
+        theme: 'Holiday & Noel',
+        styleNote: 'Winter Penguin Sweater',
+        pairHint: 'Pairs with Snowfall Pants',
+        url: 'https://www.roblox.com/id/catalog/96951967971390/Pinguin-Beku',
+        thumb: 'https://tr.rbxcdn.com/180DAY-77d2359a50619d619476ef3f50c2fb35/150/150/Shirt/Webp/noFilter'
+      },
+      {
+        id: '72374678764354',
+        name: 'Snowfall Pants',
+        price: 7,
+        priceLabel: '7 R$',
+        category: 'Pants',
+        theme: 'Holiday & Noel',
+        styleNote: 'Winter Snowfall Trousers',
+        pairHint: 'Pairs with Frost Penguin',
+        url: 'https://www.roblox.com/id/catalog/72374678764354/Celana-Hujan-Salju',
+        thumb: 'https://tr.rbxcdn.com/180DAY-a9a6523f686c60ed0f35b71233f945ea/150/150/Pants/Webp/noFilter'
+      }
+    ];
+
+    const FILTERS = [
+      { key: 'All', label: 'All (17)' },
+      { key: 'Shirt', label: 'Shirts (11)' },
+      { key: 'Pants', label: 'Pants (6)' },
+      { key: 'MC Exclusive', label: 'MC Exclusive' },
+      { key: 'Classic Formal', label: 'Classic Formal' },
+      { key: 'Capybara Knit', label: 'Capybara Knit' },
+      { key: 'Holiday & Noel', label: 'Holiday & Noel' }
+    ];
+
+    let activeFilter = 'All';
+    let viewMode = 'grouped'; // 'grouped' | 'flat'
+    let searchQuery = '';
+    let activeItem = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Unable to copy text');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function initStarCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let raf;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(1, rect.width);
+        canvas.height = Math.max(1, rect.height);
+        stars = Array.from({ length: Math.min(80, Math.floor((canvas.width * canvas.height) / 14000)) }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.4,
+          alpha: Math.random() * 0.6 + 0.2,
+          speed: Math.random() * 0.015 + 0.004,
+          dir: Math.random() > 0.5 ? 1 : -1
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+          s.alpha += s.speed * s.dir;
+          if (s.alpha >= 0.85 || s.alpha <= 0.15) s.dir *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 224, 255, ${s.alpha.toFixed(2)})`;
+          ctx.fill();
+        });
+        raf = requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(raf);
+        resize();
+        draw();
+      });
+    }
+
+    function renderMarquee() {
+      const track = document.getElementById('marqueeTrack');
+      const featured = ROBLOX_ITEMS.slice(0, 10);
+      const items = [...featured, ...featured];
+      track.innerHTML = items.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 w-44 sm:w-48 rounded-2xl overflow-hidden border border-white/15 bg-white/10 backdrop-blur-sm p-3 flex flex-col items-center gap-2 hover:bg-white/15 transition-colors">
+          <div class="w-full h-32 rounded-xl bg-icy/95 flex items-center justify-center overflow-hidden p-2">
+            <img src="${item.thumb}" alt="${item.name}" loading="lazy" class="w-full h-full object-contain" />
+          </div>
+          <p class="text-[11px] font-bold text-white truncate w-full text-center">${item.name}</p>
+        </a>
+      `).join('');
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = '';
+      FILTERS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = f.key === activeFilter;
+        btn.className = isActive
+          ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-navy text-white shadow-sm transition-colors'
+          : 'px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slateBlue border border-slate-200 hover:bg-slate-50 transition-colors';
+        btn.textContent = f.label;
+        btn.addEventListener('click', () => {
+          activeFilter = f.key;
+          renderFilters();
+          renderCollections();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function buildItemCard(item) {
+      const t = THEMES[item.theme];
+      const card = document.createElement('article');
+      card.className = `card-lift bg-white rounded-3xl overflow-hidden border ${t.ringClass} shadow-sm flex flex-col`;
+      card.innerHTML = `
+        <div class="relative ${t.stageClass} h-52 flex items-center justify-center p-5 cursor-pointer card-open border-b">
+          <img src="${item.thumb}" alt="${item.name}" loading="lazy" class="w-40 h-40 object-contain drop-shadow-md transition-transform duration-300 hover:scale-105" />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold ${t.pillClass}">
+            ${item.category}
+          </span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-navy text-[10px] font-bold shadow-sm">
+            ${item.theme}
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-navy leading-snug cursor-pointer card-open">${item.name}</h3>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-1.5 rounded-full bg-skyPill hover:bg-sky-300 text-night text-xs font-bold transition-colors">
+                Buy
+              </a>
+            </div>
+            <p class="text-xs font-medium text-slateBlue mt-1.5">${item.styleNote}</p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold pt-3 border-t border-slate-100">
+            <span class="inline-flex items-center gap-1.5 text-slateBlue">
+              <span class="w-2 h-2 rounded-full ${t.dotClass}"></span>
+              ${item.pairHint}
+            </span>
+            <span class="text-navy font-display text-sm">${item.priceLabel}</span>
+          </div>
+        </div>
+      `;
+      card.querySelectorAll('.card-open').forEach(el => {
+        el.addEventListener('click', () => openModal(item));
+      });
+      return card;
+    }
+
+    function renderCollections() {
+      const container = document.getElementById('collectionsContainer');
+      const empty = document.getElementById('emptyState');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = ROBLOX_ITEMS.filter(item => {
+        const matchFilter =
+          activeFilter === 'All' ||
+          item.category === activeFilter ||
+          item.theme === activeFilter;
+        const matchQ = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.theme.toLowerCase().includes(q) ||
+          item.styleNote.toLowerCase().includes(q) ||
+          item.pairHint.toLowerCase().includes(q);
+        return matchFilter && matchQ;
+      });
+
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      if (viewMode === 'flat') {
+        const grid = document.createElement('div');
+        grid.className = 'grid sm:grid-cols-2 lg:grid-cols-3 gap-6';
+        filtered.forEach(item => grid.appendChild(buildItemCard(item)));
+        container.appendChild(grid);
+      } else {
+        Object.keys(THEMES).forEach(themeKey => {
+          const groupItems = filtered.filter(i => i.theme === themeKey);
+          if (!groupItems.length) return;
+          const t = THEMES[themeKey];
+
+          const section = document.createElement('div');
+          section.className = 'space-y-5';
+
+          const headerDiv = document.createElement('div');
+          headerDiv.className = 'flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-slate-200/90';
+          headerDiv.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-2xl ${t.badgeClass} flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="${t.icon}" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy tracking-tight">${t.title}</h3>
+                <p class="text-xs sm:text-sm text-slateBlue font-medium mt-0.5">${t.subtitle}</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold ${t.badgeClass}">
+              ${groupItems.length} ${groupItems.length === 1 ? 'item' : 'items'}
+            </span>
+          `;
+
+          const grid = document.createElement('div');
+          grid.className = 'grid sm:grid-cols-2 lg:grid-cols-3 gap-6';
+          groupItems.forEach(item => grid.appendChild(buildItemCard(item)));
+
+          section.appendChild(headerDiv);
+          section.appendChild(grid);
+          container.appendChild(section);
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openModal(item) {
+      activeItem = item;
+      const t = THEMES[item.theme];
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = `${item.category} · ${item.theme}`;
+      badge.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1 ${t.badgeClass}`;
+      document.getElementById('modalTitle').textContent = item.name;
+      const thumbWrap = document.getElementById('modalThumbWrap');
+      thumbWrap.className = `rounded-2xl border flex items-center justify-center p-6 ${t.stageClass}`;
+      const img = document.getElementById('modalImage');
+      img.src = item.thumb;
+      img.alt = item.name;
+      document.getElementById('modalStyle').textContent = `${item.styleNote} (${item.pairHint})`;
+      document.getElementById('modalPrice').textContent = item.priceLabel;
+      document.getElementById('modalBuyLink').href = item.url;
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Header scroll transition
+    const header = document.getElementById('mainHeader');
+    const brandText = document.getElementById('brandText');
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateHeader() {
+      const scrolled = window.scrollY > 56;
+      if (scrolled) {
+        header.className = 'fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-icy/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm';
+        brandText.className = 'font-display font-extrabold text-lg tracking-tight text-navy transition-colors';
+        mobileBtn.className = 'md:hidden p-2 rounded-xl text-navy hover:bg-slate-200/70 transition-colors';
+        navLinks.forEach(a => a.className = 'nav-link text-slateBlue hover:text-navy transition-colors');
+      } else {
+        header.className = 'fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-transparent';
+        brandText.className = 'font-display font-extrabold text-lg tracking-tight text-white transition-colors';
+        mobileBtn.className = 'md:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors';
+        navLinks.forEach(a => a.className = 'nav-link text-white/80 hover:text-white transition-colors');
+      }
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // Controls
+    const viewGroupedBtn = document.getElementById('viewGroupedBtn');
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    function updateViewToggle() {
+      if (viewMode === 'grouped') {
+        viewGroupedBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition-colors';
+        viewAllBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold text-slateBlue hover:text-navy transition-colors';
+      } else {
+        viewAllBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition-colors';
+        viewGroupedBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold text-slateBlue hover:text-navy transition-colors';
+      }
+      renderCollections();
+    }
+    viewGroupedBtn.addEventListener('click', () => { viewMode = 'grouped'; updateViewToggle(); });
+    viewAllBtn.addEventListener('click', () => { viewMode = 'flat'; updateViewToggle(); });
+
+    let marqueePaused = false;
+    document.getElementById('toggleMarqueeBtn').addEventListener('click', () => {
+      marqueePaused = !marqueePaused;
+      document.getElementById('marqueeTrack').classList.toggle('paused', marqueePaused);
+      document.getElementById('marqueeLabel').textContent = marqueePaused ? 'Resume previews' : 'Pause previews';
+      document.getElementById('marqueeIcon').setAttribute('data-lucide', marqueePaused ? 'play' : 'pause');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCollections();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      activeFilter = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilters();
+      renderCollections();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+    document.getElementById('copyItemUrlBtn').addEventListener('click', () => {
+      if (activeItem) copyText(activeItem.url, 'Roblox catalog link copied!');
+    });
+
+    const briefModal = document.getElementById('briefModal');
+    document.getElementById('openBriefBtn').addEventListener('click', () => {
+      briefModal.classList.remove('hidden');
+      briefModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+    function closeBrief() {
+      briefModal.classList.add('hidden');
+      briefModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeBriefBtn').addEventListener('click', closeBrief);
+    briefModal.addEventListener('click', (e) => {
+      if (e.target.id === 'briefModal') closeBrief();
+    });
+    document.getElementById('briefForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const type = document.getElementById('projectType').value;
+      const detail = document.getElementById('projectDetail').value.trim();
+      const text = [
+        'COMMISSION BRIEF — AURESTUDIOS',
+        `From    : ${name}`,
+        `Category: ${type}`,
+        '',
+        detail
+      ].join('\n');
+      document.getElementById('briefOutput').textContent = text;
+      document.getElementById('briefResultBox').classList.remove('hidden');
+      copyText(text, 'Brief copied & ready for Discord!');
+    });
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeBrief();
+      }
+    });
+
+    initStarCanvas('heroCanvas');
+    initStarCanvas('contactCanvas');
+    renderMarquee();
+    renderFilters();
+    renderCollections();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -88,9 +88,160 @@
     @media (min-width: 768px) {
       .wave-svg { height: 84px; }
     }
+
+    /* GPU-only ambient aurora drift */
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+    .aurora-orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; right: -60px;
+      background: radial-gradient(circle, rgba(143, 211, 255, 0.24) 0%, transparent 70%);
+    }
+    .aurora-orb-2 {
+      width: 280px; height: 280px;
+      bottom: 40px; left: -80px;
+      background: radial-gradient(circle, rgba(40, 117, 238, 0.22) 0%, transparent 70%);
+      animation-duration: 18s;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+      100% { transform: translate3d(24px, -18px, 0) scale(1.08); opacity: 1; }
+    }
+    /* Soft shimmer sheen on featured card */
+    .shimmer-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.16) 50%, transparent 75%);
+      animation: sheenSweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sheenSweep {
+      0%, 65% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+    /* Subtle badge pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .live-dot {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+    /* Lightweight scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Hero staggered entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translate3d(0, 22px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-in {
+      opacity: 0;
+      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-d1 { animation-delay: 0.06s; }
+    .hero-d2 { animation-delay: 0.16s; }
+    .hero-d3 { animation-delay: 0.28s; }
+    .hero-d4 { animation-delay: 0.40s; }
+    .hero-d5 { animation-delay: 0.52s; }
+
+    /* Gentle floating tiles */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+    .float-tile {
+      will-change: transform;
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+    .float-d1 { animation-delay: 0s; }
+    .float-d2 { animation-delay: 0.7s; }
+    .float-d3 { animation-delay: 1.4s; }
+    .float-d4 { animation-delay: 2.1s; }
+
+    /* Subtle CTA glow pulse */
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 10px 26px -6px rgba(40, 117, 238, 0.52); }
+      50% { box-shadow: 0 14px 34px -4px rgba(143, 211, 255, 0.62); }
+    }
+    .btn-glow {
+      animation: ctaGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Tactile press feedback for mobile */
+    .tap-spring {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .tap-spring:active {
+      transform: scale(0.95);
+    }
+
+    /* Soft badge glow for NEW release */
+    @keyframes newBadgePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .new-badge {
+      animation: newBadgePop 2.2s ease-in-out infinite;
+    }
+
+    /* About card icon bob on hover */
+    .card-lift:hover .icon-bob {
+      transform: translate3d(0, -3px, 0) scale(1.08);
+    }
+    .icon-bob {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Faster slightly brighter aurora */
+    .aurora-orb-1 {
+      animation-duration: 10s !important;
+      background: radial-gradient(circle, rgba(143, 211, 255, 0.32) 0%, transparent 70%) !important;
+    }
+    .aurora-orb-2 {
+      animation-duration: 12s !important;
+      background: radial-gradient(circle, rgba(40, 117, 238, 0.30) 0%, transparent 70%) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .shimmer-card::after, .live-dot, .marquee-track, .hero-in, .float-tile, .btn-glow, .new-badge { animation: none !important; opacity: 1 !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+    /* Top scroll progress bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 50;
+      background: linear-gradient(90deg, #2875EE 0%, #8FD3FF 50%, #06B6D4 100%);
+      transition: width 0.08s linear;
+    }
   </style>
 </head>
 <body id="top" class="selection:bg-accentBlue selection:text-white">
+  <div id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Sticky Glass Header -->
   <header id="mainHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
@@ -112,9 +263,19 @@
         <a href="#contact" class="nav-link text-white/75 hover:text-white transition-colors">Contact</a>
       </nav>
 
-      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" id="bgmToggleBtn" aria-label="Toggle winter background music" title="Winter Music On/Off" class="tap-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors">
+          <i data-lucide="music" id="bgmIcon" class="w-3.5 h-3.5"></i>
+          <span id="bgmLabel" class="hidden sm:inline">Winter</span>
+        </button>
+        <button type="button" id="soundToggleBtn" aria-label="Toggle UI sound effects" title="UI Sound On/Off" class="tap-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors">
+          <i data-lucide="volume-2" id="soundIcon" class="w-3.5 h-3.5"></i>
+          <span id="soundLabel" class="hidden sm:inline">SFX</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
     </div>
 
     <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold text-navy shadow-lg">
@@ -128,25 +289,27 @@
 
   <!-- HERO (Dark Starry Canvas) -->
   <section class="relative night-scene pt-28 sm:pt-36 overflow-hidden">
+    <div class="aurora-orb aurora-orb-1" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb-2" aria-hidden="true"></div>
     <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10">
       <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold text-skyPill mb-6">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <div class="hero-in hero-d1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold text-skyPill mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
           Independent Roblox Clothing Brand · by Milano (@miladex17)
         </div>
 
-        <h1 class="font-display font-extrabold text-white text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.96] tracking-[-0.035em]">
+        <h1 class="hero-in hero-d2 font-display font-extrabold text-white text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.96] tracking-[-0.035em]">
           Timeless fashion.<br />Distinctive designs.
         </h1>
 
-        <p class="mt-6 text-base sm:text-lg text-slate-200/90 max-w-2xl leading-relaxed font-medium">
-          Official catalog of <span class="text-white font-bold">AureStudios</span> on Roblox — featuring 18 live Shirts &amp; Pants organized by theme, paired with their matching styles and direct Roblox catalog links.
+        <p class="hero-in hero-d3 mt-6 text-base sm:text-lg text-slate-200/90 max-w-2xl leading-relaxed font-medium">
+          Official catalog of <span class="text-white font-bold">AureStudios</span> on Roblox — featuring 17 live Shirts &amp; Pants organized by theme, paired with their matching styles and direct Roblox catalog links.
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-3.5">
-          <a href="#collections" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[15px] bg-accentBlue hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-accentBlue/30 transition-all">
+        <div class="hero-in hero-d4 mt-8 flex flex-wrap gap-3.5">
+          <a href="#collections" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[15px] btn-glow tap-spring bg-accentBlue hover:bg-blue-600 text-white text-sm font-bold transition-all">
             Explore Collections
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
@@ -155,14 +318,14 @@
           </a>
         </div>
 
-        <div class="mt-10 flex flex-wrap gap-8 sm:gap-12 text-white">
+        <div class="hero-in hero-d5 mt-10 flex flex-wrap gap-8 sm:gap-12 text-white">
           <div>
             <p class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">209 Members</p>
             <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Joined the AureStudios community</p>
           </div>
           <div>
-            <p class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">18 Live Items</p>
-            <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">12 Shirts &amp; 6 Pants across 4 themes</p>
+            <p class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">17 Live Items</p>
+            <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">11 Shirts &amp; 6 Pants across 3 themes</p>
           </div>
         </div>
       </div>
@@ -195,12 +358,12 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold text-navy mb-4">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
             LIVE ON ROBLOX
             <span class="text-slateBlue font-medium">· AureStudios Store</span>
           </div>
           <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-navy">
-            Live across 18 items.
+            Live across 17 items.
           </h2>
         </div>
 
@@ -211,28 +374,28 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="rounded-3xl p-6 sm:p-7 text-white shadow-lg" style="background: linear-gradient(145deg, #0D274D 0%, #164488 100%);">
+        <div class="shimmer-card reveal rounded-3xl p-6 sm:p-7 text-white shadow-lg" style="background: linear-gradient(145deg, #0D274D 0%, #164488 100%);">
           <p class="text-xs font-bold uppercase tracking-wider text-skyPill">Members</p>
-          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight mt-3">209</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight mt-3"><span class="count-up" data-target="209">209</span></p>
           <p class="text-xs text-slate-200/80 mt-2 font-medium">AureStudios Community</p>
         </div>
 
         <div class="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-wider text-slateBlue">Themes</p>
-          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">4</p>
-          <p class="text-xs text-slateBlue mt-2 font-medium">MC, Formal, Capybara &amp; Holiday</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">3</p>
+          <p class="text-xs text-slateBlue mt-2 font-medium">Formal, Capybara &amp; Holiday</p>
         </div>
 
         <div class="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-wider text-slateBlue">Shirts / Pants</p>
-          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">12 / 6</p>
+          <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">11 / 6</p>
           <p class="text-xs text-slateBlue mt-2 font-medium">Classic Clothing split</p>
         </div>
 
         <div class="rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-wider text-slateBlue">Price Range</p>
           <p class="font-display font-extrabold text-4xl sm:text-[2.75rem] tracking-tight text-navy mt-3">7 R$</p>
-          <p class="text-xs text-slateBlue mt-2 font-medium">Up to 10,000 R$ exclusive</p>
+          <p class="text-xs text-slateBlue mt-2 font-medium">Up to 10 R$ seasonal</p>
         </div>
       </div>
     </div>
@@ -252,18 +415,18 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-5">
+        <div class="reveal card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 icon-bob rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-5">
             <i data-lucide="shield" class="w-6 h-6"></i>
           </div>
-          <h3 class="font-display font-extrabold text-2xl text-navy">Biker &amp; MC Exclusive</h3>
+          <h3 class="font-display font-extrabold text-2xl text-navy">Vaulted Archive &amp; MC</h3>
           <p class="text-slateBlue text-sm sm:text-base mt-2 leading-relaxed">
-            Featuring the flagship <em>Angeli Oscuri MC Cut | Checkered Cuff</em> — heavyweight club-style outerwear designed for crisp detail on Roblox avatars.
+            Home to limited club-style cuts like <em>Angeli Oscuri MC</em> (currently offsale/vaulted while new collections roll out).
           </p>
         </div>
 
-        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-accentBlue flex items-center justify-center mb-5">
+        <div class="reveal card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 icon-bob rounded-2xl bg-blue-100 text-accentBlue flex items-center justify-center mb-5">
             <i data-lucide="briefcase" class="w-6 h-6"></i>
           </div>
           <h3 class="font-display font-extrabold text-2xl text-navy">Classic Menswear &amp; Suits</h3>
@@ -272,8 +435,8 @@
           </p>
         </div>
 
-        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+        <div class="reveal card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 icon-bob rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
             <i data-lucide="heart" class="w-6 h-6"></i>
           </div>
           <h3 class="font-display font-extrabold text-2xl text-navy">Capybara Cozy Knit</h3>
@@ -282,8 +445,8 @@
           </p>
         </div>
 
-        <div class="card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+        <div class="reveal card-lift rounded-3xl p-7 bg-white border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 icon-bob rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
             <i data-lucide="snowflake" class="w-6 h-6"></i>
           </div>
           <h3 class="font-display font-extrabold text-2xl text-navy">Holiday &amp; Noel Capsule</h3>
@@ -355,6 +518,7 @@
       </svg>
     </div>
 
+    <div class="aurora-orb aurora-orb-1" aria-hidden="true"></div>
     <canvas id="contactCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 sm:pb-28">
@@ -395,19 +559,19 @@
             Community roles.
           </h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+            <div class="float-tile float-d1 aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
               <span class="font-display font-extrabold text-base text-white tracking-tight">ATELIER</span>
               <span class="text-[10px] text-amber-300 font-semibold mt-1">Creative Lead</span>
             </div>
-            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+            <div class="float-tile float-d2 aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
               <span class="font-display font-extrabold text-base text-white tracking-tight">CURATORS</span>
               <span class="text-[10px] text-skyPill font-semibold mt-1">Community</span>
             </div>
-            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+            <div class="float-tile float-d3 aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
               <span class="font-display font-extrabold text-base text-white tracking-tight">ICONS</span>
               <span class="text-[10px] text-fuchsia-300 font-semibold mt-1">Supporters</span>
             </div>
-            <div class="aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
+            <div class="float-tile float-d4 aspect-square rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
               <span class="font-display font-extrabold text-base text-white tracking-tight">COLLECTORS</span>
               <span class="text-[10px] text-emerald-300 font-semibold mt-1">Buyers</span>
             </div>
@@ -523,16 +687,6 @@
 
   <script>
     const THEMES = {
-      'MC Exclusive': {
-        title: 'Biker & MC Exclusive',
-        subtitle: 'Flagship motorcycle club cut designed with sharp checkered cuff detailing.',
-        icon: 'shield',
-        badgeClass: 'bg-rose-100 text-rose-800',
-        stageClass: 'bg-gradient-to-br from-slate-900 to-rose-950/90 border-rose-900/30',
-        dotClass: 'bg-rose-500',
-        pillClass: 'bg-rose-700 text-white',
-        ringClass: 'border-rose-200/80'
-      },
       'Classic Formal': {
         title: 'Classic Menswear & Formal',
         subtitle: 'Paired suit tops, tailored pinstripe trousers, and classic staff attire.',
@@ -566,18 +720,6 @@
     };
 
     const ROBLOX_ITEMS = [
-      {
-        id: '99366526334165',
-        name: 'Angeli Oscuri MC Cut | Checkered Cuff',
-        price: 10000,
-        priceLabel: '10,000 R$',
-        category: 'Shirt',
-        theme: 'MC Exclusive',
-        styleNote: 'Heavyweight MC Kutte / Vest',
-        pairHint: 'Standalone Flagship Piece',
-        url: 'https://www.roblox.com/id/catalog/99366526334165/Potongan-Angeli-Oscuri-MC-Manset-Kotak-kotak',
-        thumb: 'https://tr.rbxcdn.com/180DAY-7b1964542217bcdd0ac8f43d7c83a08b/150/150/Shirt/Webp/noFilter'
-      },
       {
         id: '120817724986510',
         name: 'Golden Hat - Royal Suit',
@@ -785,10 +927,9 @@
     ];
 
     const FILTERS = [
-      { key: 'All', label: 'All (18)' },
-      { key: 'Shirt', label: 'Shirts (12)' },
+      { key: 'All', label: 'All (17)' },
+      { key: 'Shirt', label: 'Shirts (11)' },
       { key: 'Pants', label: 'Pants (6)' },
-      { key: 'MC Exclusive', label: 'MC Exclusive' },
       { key: 'Classic Formal', label: 'Classic Formal' },
       { key: 'Capybara Knit', label: 'Capybara Knit' },
       { key: 'Holiday & Noel', label: 'Holiday & Noel' }
@@ -835,43 +976,172 @@
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let stars = [];
-      let raf;
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let particles = [];
+      let meteors = [];
+      let raf = null;
+      let isVisible = true;
+      let pointer = { x: -9999, y: -9999, active: false };
+
+      function isMobile() {
+        return window.innerWidth < 640;
+      }
 
       function resize() {
         const rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = Math.max(1, rect.width);
-        canvas.height = Math.max(1, rect.height);
-        stars = Array.from({ length: Math.min(80, Math.floor((canvas.width * canvas.height) / 14000)) }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.5 + 0.4,
-          alpha: Math.random() * 0.6 + 0.2,
-          speed: Math.random() * 0.015 + 0.004,
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        const maxCount = isMobile() ? 28 : 54;
+        const count = Math.min(maxCount, Math.max(18, Math.floor((w * h) / 18000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -(Math.random() * 0.24 + 0.06),
+          r: Math.random() * 1.8 + 0.7,
+          alpha: Math.random() * 0.55 + 0.25,
+          pulse: Math.random() * 0.014 + 0.004,
           dir: Math.random() > 0.5 ? 1 : -1
         }));
       }
 
       function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        stars.forEach(s => {
-          s.alpha += s.speed * s.dir;
-          if (s.alpha >= 0.85 || s.alpha <= 0.15) s.dir *= -1;
+        if (!isVisible) return;
+        const w = canvas.parentElement.getBoundingClientRect().width;
+        const h = canvas.parentElement.getBoundingClientRect().height;
+        ctx.clearRect(0, 0, w, h);
+
+        const linkDist = isMobile() ? 78 : 108;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!prefersReduced) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha += p.pulse * p.dir;
+            if (p.alpha >= 0.85 || p.alpha <= 0.18) p.dir *= -1;
+            if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
+            if (p.x < -6) p.x = w + 6;
+            if (p.x > w + 6) p.x = -6;
+          }
+
+          // Connect nearby particles lightly
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < linkDist * linkDist) {
+              const opacity = (1 - Math.sqrt(distSq) / linkDist) * 0.16;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(143, 211, 255, ${opacity.toFixed(3)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          // Subtle pointer glow line on desktop
+          if (!isMobile() && pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < 130 * 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(143, 211, 255, ${((1 - Math.sqrt(dSq) / 130) * 0.28).toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(186, 224, 255, ${s.alpha.toFixed(2)})`;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(210, 236, 255, ${p.alpha.toFixed(2)})`;
           ctx.fill();
-        });
-        raf = requestAnimationFrame(draw);
+        }
+
+        // Lightweight shooting stars (max 1-2 streaks at a time)
+        if (!prefersReduced) {
+          if (Math.random() < (isMobile() ? 0.008 : 0.012) && meteors.length < 2) {
+            meteors.push({
+              x: Math.random() * w * 0.8 + w * 0.1,
+              y: Math.random() * h * 0.35,
+              len: Math.random() * 55 + 45,
+              speed: Math.random() * 4.5 + 5.5,
+              alpha: 0.9
+            });
+          }
+          for (let m = meteors.length - 1; m >= 0; m--) {
+            const mt = meteors[m];
+            const grad = ctx.createLinearGradient(mt.x, mt.y, mt.x - mt.len, mt.y - mt.len * 0.45);
+            grad.addColorStop(0, `rgba(220, 240, 255, ${mt.alpha.toFixed(2)})`);
+            grad.addColorStop(1, 'rgba(143, 211, 255, 0)');
+            ctx.beginPath();
+            ctx.moveTo(mt.x, mt.y);
+            ctx.lineTo(mt.x - mt.len, mt.y - mt.len * 0.45);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            mt.x += mt.speed;
+            mt.y += mt.speed * 0.45;
+            mt.alpha -= 0.022;
+            if (mt.alpha <= 0 || mt.x > w + 80 || mt.y > h + 80) {
+              meteors.splice(m, 1);
+            }
+          }
+          raf = requestAnimationFrame(draw);
+        }
       }
+
+      // Track pointer only on non-touch screens
+      const parent = canvas.parentElement;
+      parent.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = parent.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        pointer.active = true;
+      }, { passive: true });
+      parent.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+
+      // Auto-pause when off-screen to save mobile battery & GPU
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) {
+              cancelAnimationFrame(raf);
+              draw();
+            } else {
+              cancelAnimationFrame(raf);
+            }
+          });
+        }, { threshold: 0.05 });
+        io.observe(parent);
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          cancelAnimationFrame(raf);
+          resize();
+          draw();
+        }, 180);
+      }, { passive: true });
 
       resize();
       draw();
-      window.addEventListener('resize', () => {
-        cancelAnimationFrame(raf);
-        resize();
-        draw();
-      });
     }
 
     function renderMarquee() {
@@ -911,22 +1181,22 @@
     function buildItemCard(item) {
       const t = THEMES[item.theme];
       const card = document.createElement('article');
-      card.className = `card-lift bg-white rounded-3xl overflow-hidden border ${t.ringClass} shadow-sm flex flex-col`;
+      card.className = `reveal tap-spring card-lift bg-white rounded-3xl overflow-hidden border ${t.ringClass} shadow-sm flex flex-col`;
       card.innerHTML = `
         <div class="relative ${t.stageClass} h-52 flex items-center justify-center p-5 cursor-pointer card-open border-b">
           <img src="${item.thumb}" alt="${item.name}" loading="lazy" class="w-40 h-40 object-contain drop-shadow-md transition-transform duration-300 hover:scale-105" />
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold ${t.pillClass}">
             ${item.category}
           </span>
-          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-navy text-[10px] font-bold shadow-sm">
-            ${item.theme}
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full ${item.pairHint.includes('New Release') ? 'new-badge bg-rose-600 text-white shadow-md shadow-rose-600/40' : 'bg-white/90 text-navy'} text-[10px] font-bold shadow-sm">
+            ${item.pairHint.includes('New Release') ? 'NEW · DEC 2026' : item.theme}
           </span>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-start justify-between gap-3">
               <h3 class="font-display font-extrabold text-base sm:text-lg text-navy leading-snug cursor-pointer card-open">${item.name}</h3>
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-1.5 rounded-full bg-skyPill hover:bg-sky-300 text-night text-xs font-bold transition-colors">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="tap-spring shrink-0 px-3.5 py-1.5 rounded-full bg-skyPill hover:bg-sky-300 text-night text-xs font-bold transition-colors">
                 Buy
               </a>
             </div>
@@ -1017,6 +1287,14 @@
         });
       }
 
+      if (window.__revealObs) {
+        container.querySelectorAll('.reveal').forEach((el, idx) => {
+          el.style.transitionDelay = ((idx % 3) * 60) + 'ms';
+          window.__revealObs.observe(el);
+        });
+      } else {
+        container.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+      }
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1039,10 +1317,12 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
+      sfxOpen();
       if (window.lucide) lucide.createIcons();
     }
 
     function closeModal() {
+      sfxClose();
       const modal = document.getElementById('detailModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -1061,11 +1341,19 @@
         header.className = 'fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-icy/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm';
         brandText.className = 'font-display font-extrabold text-lg tracking-tight text-navy transition-colors';
         mobileBtn.className = 'md:hidden p-2 rounded-xl text-navy hover:bg-slate-200/70 transition-colors';
+        const sbS = document.getElementById('soundToggleBtn');
+        const bgmS = document.getElementById('bgmToggleBtn');
+        if (sbS) sbS.className = 'tap-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-navy text-xs font-bold hover:bg-slate-100 shadow-sm transition-colors';
+        if (bgmS) bgmS.className = 'tap-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-navy text-xs font-bold hover:bg-slate-100 shadow-sm transition-colors';
         navLinks.forEach(a => a.className = 'nav-link text-slateBlue hover:text-navy transition-colors');
       } else {
         header.className = 'fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-transparent';
         brandText.className = 'font-display font-extrabold text-lg tracking-tight text-white transition-colors';
         mobileBtn.className = 'md:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors';
+        const sbT = document.getElementById('soundToggleBtn');
+        const bgmT = document.getElementById('bgmToggleBtn');
+        if (sbT) sbT.className = 'tap-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors';
+        if (bgmT) bgmT.className = 'tap-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors';
         navLinks.forEach(a => a.className = 'nav-link text-white/80 hover:text-white transition-colors');
       }
     }
@@ -1161,11 +1449,279 @@
       }
     });
 
+    // Upgraded Web Audio API SFX (louder & crisper) + Winter Music Box BGM (0 KB external files)
+    let audioCtx = null;
+    let soundEnabled = true;
+    let bgmEnabled = true;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    try {
+      if (localStorage.getItem('aure_sfx') === 'off') soundEnabled = false;
+      if (localStorage.getItem('aure_bgm') === 'off') bgmEnabled = false;
+    } catch (e) {}
+
+    function getAudioCtx(force) {
+      if (!force && !soundEnabled && !bgmEnabled) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freqStart, freqEnd, duration, volume, type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freqStart, now);
+      if (freqEnd !== freqStart) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.007);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.015);
+    }
+
+    // Louder, clearer UI micro-SFX
+    function sfxClick() {
+      playTone(640, 320, 0.058, 0.18, 'triangle');
+    }
+    function sfxOpen() {
+      playTone(523.25, 783.99, 0.11, 0.16, 'triangle');
+      setTimeout(() => playTone(1046.5, 1046.5, 0.14, 0.08, 'sine'), 45);
+    }
+    function sfxClose() {
+      playTone(440, 240, 0.085, 0.14, 'triangle');
+    }
+    function sfxTick() {
+      playTone(880, 620, 0.028, 0.085, 'sine');
+    }
+
+    // Winter Music Box melody: gentle public-domain holiday theme (Jingle Bells chorus motif)
+    // Frequencies in Hz (C5=523.25, D5=587.33, E5=659.25, F5=698.46, G5=783.99, C4=261.63, F4=349.23, G4=392.00)
+    const WINTER_SEQ = [
+      // bar 1: E E E (rest)
+      [659.25, 349.23, 0.34], [659.25, 0, 0.34], [659.25, 0, 0.52], [0, 261.63, 0.16],
+      // bar 2: E E E (rest)
+      [659.25, 349.23, 0.34], [659.25, 0, 0.34], [659.25, 0, 0.52], [0, 261.63, 0.16],
+      // bar 3: E G C D E
+      [659.25, 261.63, 0.34], [783.99, 0, 0.34], [523.25, 0, 0.44], [587.33, 0, 0.22], [659.25, 329.63, 0.72],
+      // bar 4: F F F F F E E E E D D E D G
+      [698.46, 349.23, 0.34], [698.46, 0, 0.34], [698.46, 0, 0.44], [698.46, 0, 0.22],
+      [698.46, 261.63, 0.34], [659.25, 0, 0.34], [659.25, 0, 0.34], [659.25, 0, 0.17], [659.25, 0, 0.17],
+      [587.33, 392.00, 0.34], [587.33, 0, 0.34], [659.25, 0, 0.34], [587.33, 0, 0.38], [783.99, 392.00, 0.75],
+      // gentle winter pause
+      [0, 261.63, 0.45]
+    ];
+
+    function playBellNote(freq, dur, vol) {
+      const ctx = audioCtx;
+      if (!ctx || ctx.state !== 'running' || !freq) return;
+      const now = ctx.currentTime;
+      // Fundamental
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.45, dur * 1.65));
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + Math.max(0.48, dur * 1.7));
+
+      // Delicate music-box overtone (2x freq)
+      const harm = ctx.createOscillator();
+      const hg = ctx.createGain();
+      harm.type = 'triangle';
+      harm.frequency.setValueAtTime(freq * 2, now);
+      hg.gain.setValueAtTime(0.0001, now);
+      hg.gain.linearRampToValueAtTime(vol * 0.22, now + 0.01);
+      hg.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      harm.connect(hg);
+      hg.connect(ctx.destination);
+      harm.start(now);
+      harm.stop(now + 0.26);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearTimeout(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function scheduleBgmStep() {
+      if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') {
+        stopBgm();
+        return;
+      }
+      const [mel, bass, dur] = WINTER_SEQ[bgmStep];
+      if (mel > 0) playBellNote(mel, dur, 0.095);
+      if (bass > 0) playBellNote(bass, dur * 2.2, 0.042);
+      bgmStep = (bgmStep + 1) % WINTER_SEQ.length;
+      bgmTimer = setTimeout(scheduleBgmStep, dur * 1000);
+    }
+
+    function startBgmIfReady() {
+      if (!bgmEnabled) return;
+      const ctx = getAudioCtx(true);
+      if (ctx && ctx.state === 'running' && !bgmTimer) {
+        scheduleBgmStep();
+      }
+    }
+
+    function updateAudioUI() {
+      const sIcon = document.getElementById('soundIcon');
+      const sLabel = document.getElementById('soundLabel');
+      if (sIcon) sIcon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+      if (sLabel) sLabel.textContent = soundEnabled ? 'SFX' : 'Muted';
+
+      const bIcon = document.getElementById('bgmIcon');
+      const bLabel = document.getElementById('bgmLabel');
+      if (bIcon) bIcon.setAttribute('data-lucide', bgmEnabled ? 'music' : 'music-2');
+      if (bLabel) bLabel.textContent = bgmEnabled ? 'Winter' : 'Off';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    const bgmToggleBtn = document.getElementById('bgmToggleBtn');
+    if (bgmToggleBtn) {
+      bgmToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgmEnabled = !bgmEnabled;
+        try { localStorage.setItem('aure_bgm', bgmEnabled ? 'on' : 'off'); } catch (err) {}
+        updateAudioUI();
+        if (bgmEnabled) {
+          getAudioCtx(true);
+          setTimeout(startBgmIfReady, 40);
+          showToast('Winter music ON');
+        } else {
+          stopBgm();
+          showToast('Winter music OFF');
+        }
+      });
+    }
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem('aure_sfx', soundEnabled ? 'on' : 'off'); } catch (err) {}
+        updateAudioUI();
+        if (soundEnabled) {
+          getAudioCtx(true);
+          setTimeout(sfxOpen, 25);
+          showToast('Sound effects ON');
+        } else {
+          showToast('Sound effects OFF');
+        }
+      });
+    }
+
+    // Unlock audio smoothly & start winter music on first tap anywhere
+    document.addEventListener('pointerdown', (e) => {
+      const ctx = getAudioCtx();
+      if (ctx && bgmEnabled && !bgmTimer) {
+        setTimeout(startBgmIfReady, 60);
+      }
+      const target = e.target.closest('button, a, [role="button"]');
+      if (target && target.id !== 'soundToggleBtn' && target.id !== 'bgmToggleBtn') {
+        sfxClick();
+      }
+    }, { passive: true });
+
+    // Clearer throttled scroll tick when crossing sections
+    let lastScrollSection = '';
+    let lastTickAt = 0;
+    const sectionIds = ['top', 'stats', 'about', 'collections', 'contact'];
+    window.addEventListener('scroll', () => {
+      if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+      const now = Date.now();
+      if (now - lastTickAt < 200) return;
+      const mid = window.scrollY + window.innerHeight * 0.35;
+      let current = 'top';
+      for (let i = 0; i < sectionIds.length; i++) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop <= mid) current = sectionIds[i];
+      }
+      if (current !== lastScrollSection) {
+        lastScrollSection = current;
+        lastTickAt = now;
+        sfxTick();
+      }
+    }, { passive: true });
+
+    // Pause BGM gracefully when tab is hidden to save battery
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopBgm();
+      } else if (bgmEnabled && audioCtx && audioCtx.state === 'running') {
+        startBgmIfReady();
+      }
+    });
+
+    updateAudioUI();
     initStarCanvas('heroCanvas');
     initStarCanvas('contactCanvas');
     renderMarquee();
     renderFilters();
     renderCollections();
+    // Scroll progress indicator
+    const scrollProgress = document.getElementById('scrollProgress');
+    function updateScrollProgress() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      if (scrollProgress) scrollProgress.style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    // Lightweight scroll-reveal observer
+    if ('IntersectionObserver' in window) {
+      const revealObserver = window.__revealObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            // Count-up animation for member stat
+            entry.target.querySelectorAll('.count-up').forEach(el => {
+              const target = parseInt(el.dataset.target, 10);
+              if (!target || el.dataset.done) return;
+              el.dataset.done = '1';
+              const start = performance.now();
+              const dur = 900;
+              function step(now) {
+                const p = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(eased * target);
+                if (p < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            });
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el, idx) => { el.style.transitionDelay = ((idx % 4) * 55) + 'ms'; revealObserver.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+    }
+
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
